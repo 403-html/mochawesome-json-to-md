@@ -47,6 +47,29 @@ When creating a pull request (PR) or committing code changes, please use the fol
 
 Before merging a PR, please consider rebasing your branch to clear the commit list, which will leave a cleaner repository after merging.
 
+## Development
+
+You need Node.js >= 22.18. The tests run the TypeScript source directly (Node.js type stripping), so no build is necessary for them.
+
+```sh
+npm install        # also installs the git hooks (lefthook)
+npm test           # run the tests (mocha + mochawesome report)
+npm run typecheck  # check the types
+npm run eslint     # lint the code
+npm run build      # compile src/ to dist/
+```
+
+The code is in `src/`:
+
+- `domain/`: the report types and pure functions (parse, list, summarize)
+- `render/`: the template view and the Mustache renderer
+- `io/`: the file system port and its Node.js adapter
+- `app/`: the conversion service that connects the parts
+- `cli/`: the argument parser and the CLI runner
+- `bin.ts` and `index.ts`: the executable and the public API
+
+Write the tests first. Add a failing test, then the code that makes it pass.
+
 ## Overall
 
 Thank you again for considering contributing to this project. We appreciate your time and effort in making this project better.

@@ -84,9 +84,10 @@ jobs:
 
       - run: npm ci
       - run: npm test
+      - run: npm run build
       - name: Render markdown summary
         run: |
-          node ./index.js -p ./mochawesome-report/report.json -o ./report.md
+          node ./dist/bin.js -p ./mochawesome-report/report.json -o ./report.md
           cat ./report.md >> "$GITHUB_STEP_SUMMARY"
 
   # -----------------------------
