@@ -56,6 +56,8 @@ describe('toTemplateView', () => {
       fullTitle: 'suite fail test',
       path: '/tests/suite-a.js',
       duration: 5,
+      timedOut: false,
+      code: '// test code',
       err: { message: 'expected <a> to equal <b>', estack: 'stack', diff: 'diff' },
     });
   });

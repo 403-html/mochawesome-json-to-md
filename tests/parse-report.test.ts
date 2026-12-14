@@ -41,6 +41,8 @@ describe('parseReport', () => {
       title: 'fail test',
       fullTitle: 'suite fail test',
       durationMs: 5,
+      timedOut: false,
+      code: '// test code',
       error: { message: 'expected <a> to equal <b>', stack: 'stack', diff: 'diff' },
     });
   });
@@ -105,5 +107,22 @@ describe('parseReport', () => {
       () => parseReport(report),
       /results\[0\]\.passes refers to unknown test "missing-uuid"/
     );
+  });
+});
+
+describe('parseReport test defaults', () => {
+  it('uses defaults for optional test fields', () => {
+    const report = parseReport({
+      stats: singleOutcomeReport.stats,
+      results: [{ tests: [{ uuid: 'a', title: 'only title' }] }],
+    });
+
+    assert.deepEqual(report.suites[0]?.tests[0], {
+      uuid: 'a',
+      title: 'only title',
+      fullTitle: 'only title',
+      durationMs: 0,
+      timedOut: false,
+    });
   });
 });

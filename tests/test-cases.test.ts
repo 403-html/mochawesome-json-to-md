@@ -41,6 +41,8 @@ describe('listTestCases', () => {
       title: 'fail test',
       fullTitle: 'suite fail test',
       durationMs: 5,
+      timedOut: false,
+      code: '// test code',
       error: { message: 'expected <a> to equal <b>', stack: 'stack', diff: 'diff' },
       outcome: 'failed',
       file: '/tests/suite-a.js',
