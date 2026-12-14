@@ -6,6 +6,9 @@
 
 Convert [mochawesome](https://www.npmjs.com/package/mochawesome) JSON reports (also merged by [mochawesome-merge](https://www.npmjs.com/package/mochawesome-merge)) to Markdown, with customizable [Mustache](https://mustache.github.io/) templates.
 
+> [!IMPORTANT]
+> **Upgrading from 2.x?** Version 3 is a TypeScript rewrite with breaking changes (Node.js >= 22.18, new exit codes, new API). Templates keep working. Read the [migration guide](https://github.com/403-html/mochawesome-json-to-md/blob/main/docs/migration-v3.md).
+
 ## Install
 
 Requires Node.js >= 22.18.
