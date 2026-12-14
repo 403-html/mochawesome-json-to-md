@@ -11,6 +11,9 @@ export interface ReportTest {
   readonly title: string;
   readonly fullTitle: string;
   readonly durationMs: number;
+  readonly timedOut: boolean;
+  /** Source code of the test. */
+  readonly code?: string;
   readonly error?: TestError;
 }
 

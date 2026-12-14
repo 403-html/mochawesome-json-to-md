@@ -17,6 +17,9 @@ export interface TemplateTest {
   readonly path: string;
   /** Duration in milliseconds. */
   readonly duration: number;
+  readonly timedOut: boolean;
+  /** Source code of the test. */
+  readonly code?: string;
   readonly err: TemplateTestError;
 }
 
@@ -71,6 +74,8 @@ const toTemplateTest = (testCase: TestCase): TemplateTest => ({
   fullTitle: testCase.fullTitle,
   path: testCase.file,
   duration: testCase.durationMs,
+  timedOut: testCase.timedOut,
+  ...(testCase.code === undefined ? {} : { code: testCase.code }),
   err: toTemplateError(testCase),
 });
 

@@ -54,12 +54,15 @@ const parseError = (value: unknown): TestError | undefined => {
 const parseTest = (value: unknown, path: string): ReportTest => {
   const test = expectObject(value, path);
   const title = expectString(test['title'], `${path}.title`);
+  const code = optionalString(test['code']);
   const error = parseError(test['err']);
   return {
     uuid: expectString(test['uuid'], `${path}.uuid`),
     title,
     fullTitle: optionalString(test['fullTitle']) ?? title,
     durationMs: typeof test['duration'] === 'number' ? test['duration'] : 0,
+    timedOut: test['timedOut'] === true,
+    ...(code === undefined ? {} : { code }),
     ...(error === undefined ? {} : { error }),
   };
 };
