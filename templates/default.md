@@ -39,7 +39,7 @@
   💢 - Path: {{path}}, test: {{title}}
 
 ```diff
-  {{err.message}}
+  {{{err.message}}}
 ```
 
 {{/failedTests}}
