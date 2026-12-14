@@ -14,7 +14,9 @@ export const rawTest = (uuid: string, title: string, state: State) => ({
   context: null,
   code: '// test code',
   err:
-    state === 'failed' ? { message: 'expected <a> to equal <b>', estack: 'stack', diff: 'diff' } : {},
+    state === 'failed'
+      ? { message: 'expected <a> to equal <b>', estack: 'stack', diff: 'diff' }
+      : {},
   parentUUID: 'root',
   isHook: false,
   skipped: state === 'skipped',
